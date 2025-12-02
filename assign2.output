@@ -1,0 +1,570 @@
+Grammar
+
+    0 $accept: Source $end
+
+    1 Source: Source0
+
+    2 Source0: ε
+    3        | Assign SEMICOLON Source0
+
+    4 Assign: VAR ASSIGN Assign
+    5       | Expr
+
+    6 Expr: Expr PLUS Expr
+    7     | Expr MINUS Expr
+    8     | Expr MULT Expr
+    9     | Expr DIV Expr
+   10     | Expr EXPON Expr
+   11     | Factor
+
+   12 Factor: PLUS Factor
+   13       | MINUS Factor
+   14       | ENTIER
+   15       | VAR
+   16       | LB Assign RB
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    ENTIER <nval> (258) 14
+    VAR <sval> (259) 4 15
+    PLUS (260) 6 12
+    MINUS (261) 7 13
+    MULT (262) 8
+    DIV (263) 9
+    EXPON (264) 10
+    SEMICOLON (265) 3
+    LB (266) 16
+    RB (267) 16
+    ASSIGN (268) 4
+
+
+Nonterminals, with rules where they appear
+
+    $accept (14)
+        on left: 0
+    Source (15)
+        on left: 1
+        on right: 0
+    Source0 <nval> (16)
+        on left: 2 3
+        on right: 1 3
+    Assign <nval> (17)
+        on left: 4 5
+        on right: 3 4 16
+    Expr <nval> (18)
+        on left: 6 7 8 9 10 11
+        on right: 5 6 7 8 9 10
+    Factor <nval> (19)
+        on left: 12 13 14 15 16
+        on right: 11 12 13
+
+
+State 0
+
+    0 $accept: • Source $end
+    1 Source: • Source0
+    2 Source0: ε •  [$end]
+    3        | • Assign SEMICOLON Source0
+    4 Assign: • VAR ASSIGN Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    $default  reduce using rule 2 (Source0)
+
+    Source   go to state 6
+    Source0  go to state 7
+    Assign   go to state 8
+    Expr     go to state 9
+    Factor   go to state 10
+
+
+State 1
+
+   14 Factor: ENTIER •
+
+    $default  reduce using rule 14 (Factor)
+
+
+State 2
+
+    4 Assign: VAR • ASSIGN Assign
+   15 Factor: VAR •  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB]
+
+    ASSIGN  shift, and go to state 11
+
+    $default  reduce using rule 15 (Factor)
+
+
+State 3
+
+   12 Factor: • PLUS Factor
+   12       | PLUS • Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Factor  go to state 13
+
+
+State 4
+
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   13       | MINUS • Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Factor  go to state 14
+
+
+State 5
+
+    4 Assign: • VAR ASSIGN Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+   16       | LB • Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Assign  go to state 15
+    Expr    go to state 9
+    Factor  go to state 10
+
+
+State 6
+
+    0 $accept: Source • $end
+
+    $end  shift, and go to state 16
+
+
+State 7
+
+    1 Source: Source0 •
+
+    $default  reduce using rule 1 (Source)
+
+
+State 8
+
+    3 Source0: Assign • SEMICOLON Source0
+
+    SEMICOLON  shift, and go to state 17
+
+
+State 9
+
+    5 Assign: Expr •  [SEMICOLON, RB]
+    6 Expr: Expr • PLUS Expr
+    7     | Expr • MINUS Expr
+    8     | Expr • MULT Expr
+    9     | Expr • DIV Expr
+   10     | Expr • EXPON Expr
+
+    PLUS   shift, and go to state 18
+    MINUS  shift, and go to state 19
+    MULT   shift, and go to state 20
+    DIV    shift, and go to state 21
+    EXPON  shift, and go to state 22
+
+    $default  reduce using rule 5 (Assign)
+
+
+State 10
+
+   11 Expr: Factor •
+
+    $default  reduce using rule 11 (Expr)
+
+
+State 11
+
+    4 Assign: • VAR ASSIGN Assign
+    4       | VAR ASSIGN • Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Assign  go to state 23
+    Expr    go to state 9
+    Factor  go to state 10
+
+
+State 12
+
+   15 Factor: VAR •
+
+    $default  reduce using rule 15 (Factor)
+
+
+State 13
+
+   12 Factor: PLUS Factor •
+
+    $default  reduce using rule 12 (Factor)
+
+
+State 14
+
+   13 Factor: MINUS Factor •
+
+    $default  reduce using rule 13 (Factor)
+
+
+State 15
+
+   16 Factor: LB Assign • RB
+
+    RB  shift, and go to state 24
+
+
+State 16
+
+    0 $accept: Source $end •
+
+    $default  accept
+
+
+State 17
+
+    2 Source0: ε •  [$end]
+    3        | • Assign SEMICOLON Source0
+    3        | Assign SEMICOLON • Source0
+    4 Assign: • VAR ASSIGN Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    $default  reduce using rule 2 (Source0)
+
+    Source0  go to state 25
+    Assign   go to state 8
+    Expr     go to state 9
+    Factor   go to state 10
+
+
+State 18
+
+    6 Expr: • Expr PLUS Expr
+    6     | Expr PLUS • Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Expr    go to state 26
+    Factor  go to state 10
+
+
+State 19
+
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    7     | Expr MINUS • Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Expr    go to state 27
+    Factor  go to state 10
+
+
+State 20
+
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    8     | Expr MULT • Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Expr    go to state 28
+    Factor  go to state 10
+
+
+State 21
+
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+    9     | Expr DIV • Expr
+   10     | • Expr EXPON Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Expr    go to state 29
+    Factor  go to state 10
+
+
+State 22
+
+    6 Expr: • Expr PLUS Expr
+    7     | • Expr MINUS Expr
+    8     | • Expr MULT Expr
+    9     | • Expr DIV Expr
+   10     | • Expr EXPON Expr
+   10     | Expr EXPON • Expr
+   11     | • Factor
+   12 Factor: • PLUS Factor
+   13       | • MINUS Factor
+   14       | • ENTIER
+   15       | • VAR
+   16       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 12
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Expr    go to state 30
+    Factor  go to state 10
+
+
+State 23
+
+    4 Assign: VAR ASSIGN Assign •
+
+    $default  reduce using rule 4 (Assign)
+
+
+State 24
+
+   16 Factor: LB Assign RB •
+
+    $default  reduce using rule 16 (Factor)
+
+
+State 25
+
+    3 Source0: Assign SEMICOLON Source0 •
+
+    $default  reduce using rule 3 (Source0)
+
+
+State 26
+
+    6 Expr: Expr • PLUS Expr
+    6     | Expr PLUS Expr •  [PLUS, MINUS, SEMICOLON, RB]
+    7     | Expr • MINUS Expr
+    8     | Expr • MULT Expr
+    9     | Expr • DIV Expr
+   10     | Expr • EXPON Expr
+
+    MULT   shift, and go to state 20
+    DIV    shift, and go to state 21
+    EXPON  shift, and go to state 22
+
+    $default  reduce using rule 6 (Expr)
+
+    Conflict between rule 6 and token PLUS resolved as reduce (%left PLUS).
+    Conflict between rule 6 and token MINUS resolved as reduce (%left MINUS).
+    Conflict between rule 6 and token MULT resolved as shift (PLUS < MULT).
+    Conflict between rule 6 and token DIV resolved as shift (PLUS < DIV).
+    Conflict between rule 6 and token EXPON resolved as shift (PLUS < EXPON).
+
+
+State 27
+
+    6 Expr: Expr • PLUS Expr
+    7     | Expr • MINUS Expr
+    7     | Expr MINUS Expr •  [PLUS, MINUS, SEMICOLON, RB]
+    8     | Expr • MULT Expr
+    9     | Expr • DIV Expr
+   10     | Expr • EXPON Expr
+
+    MULT   shift, and go to state 20
+    DIV    shift, and go to state 21
+    EXPON  shift, and go to state 22
+
+    $default  reduce using rule 7 (Expr)
+
+    Conflict between rule 7 and token PLUS resolved as reduce (%left PLUS).
+    Conflict between rule 7 and token MINUS resolved as reduce (%left MINUS).
+    Conflict between rule 7 and token MULT resolved as shift (MINUS < MULT).
+    Conflict between rule 7 and token DIV resolved as shift (MINUS < DIV).
+    Conflict between rule 7 and token EXPON resolved as shift (MINUS < EXPON).
+
+
+State 28
+
+    6 Expr: Expr • PLUS Expr
+    7     | Expr • MINUS Expr
+    8     | Expr • MULT Expr
+    8     | Expr MULT Expr •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB]
+    9     | Expr • DIV Expr
+   10     | Expr • EXPON Expr
+
+    EXPON  shift, and go to state 22
+
+    $default  reduce using rule 8 (Expr)
+
+    Conflict between rule 8 and token PLUS resolved as reduce (PLUS < MULT).
+    Conflict between rule 8 and token MINUS resolved as reduce (MINUS < MULT).
+    Conflict between rule 8 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 8 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 8 and token EXPON resolved as shift (MULT < EXPON).
+
+
+State 29
+
+    6 Expr: Expr • PLUS Expr
+    7     | Expr • MINUS Expr
+    8     | Expr • MULT Expr
+    9     | Expr • DIV Expr
+    9     | Expr DIV Expr •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB]
+   10     | Expr • EXPON Expr
+
+    EXPON  shift, and go to state 22
+
+    $default  reduce using rule 9 (Expr)
+
+    Conflict between rule 9 and token PLUS resolved as reduce (PLUS < DIV).
+    Conflict between rule 9 and token MINUS resolved as reduce (MINUS < DIV).
+    Conflict between rule 9 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 9 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 9 and token EXPON resolved as shift (DIV < EXPON).
+
+
+State 30
+
+    6 Expr: Expr • PLUS Expr
+    7     | Expr • MINUS Expr
+    8     | Expr • MULT Expr
+    9     | Expr • DIV Expr
+   10     | Expr • EXPON Expr
+   10     | Expr EXPON Expr •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB]
+
+    EXPON  shift, and go to state 22
+
+    $default  reduce using rule 10 (Expr)
+
+    Conflict between rule 10 and token PLUS resolved as reduce (PLUS < EXPON).
+    Conflict between rule 10 and token MINUS resolved as reduce (MINUS < EXPON).
+    Conflict between rule 10 and token MULT resolved as reduce (MULT < EXPON).
+    Conflict between rule 10 and token DIV resolved as reduce (DIV < EXPON).
+    Conflict between rule 10 and token EXPON resolved as shift (%right EXPON).

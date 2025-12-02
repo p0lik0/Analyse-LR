@@ -1,0 +1,575 @@
+Grammar
+
+    0 $accept: Source $end
+
+    1 Source: Source0
+
+    2 Source0: ε
+    3        | Assign SEMICOLON Source0
+
+    4 Assign: VAR ASSIGN Assign
+    5       | Expr
+
+    6 Expr: Expr PLUS Term
+    7     | Expr MINUS Term
+    8     | Term
+
+    9 Term: Term MULT Puiss
+   10     | Term DIV Puiss
+   11     | Puiss
+
+   12 Puiss: Unair EXPON Puiss
+   13      | Unair
+
+   14 Unair: PLUS Unair
+   15      | MINUS Unair
+   16      | Factor
+
+   17 Factor: VAR
+   18       | ENTIER
+   19       | LB Assign RB
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    ENTIER <nval> (258) 18
+    VAR <sval> (259) 4 17
+    PLUS (260) 6 14
+    MINUS (261) 7 15
+    MULT (262) 9
+    DIV (263) 10
+    EXPON (264) 12
+    SEMICOLON (265) 3
+    LB (266) 19
+    RB (267) 19
+    ASSIGN (268) 4
+
+
+Nonterminals, with rules where they appear
+
+    $accept (14)
+        on left: 0
+    Source (15)
+        on left: 1
+        on right: 0
+    Source0 <nval> (16)
+        on left: 2 3
+        on right: 1 3
+    Assign <nval> (17)
+        on left: 4 5
+        on right: 3 4 19
+    Expr <nval> (18)
+        on left: 6 7 8
+        on right: 5 6 7
+    Term <nval> (19)
+        on left: 9 10 11
+        on right: 6 7 8 9 10
+    Puiss <nval> (20)
+        on left: 12 13
+        on right: 9 10 11 12
+    Unair <nval> (21)
+        on left: 14 15 16
+        on right: 12 13 14 15
+    Factor <nval> (22)
+        on left: 17 18 19
+        on right: 16
+
+
+State 0
+
+    0 $accept: • Source $end
+    1 Source: • Source0
+    2 Source0: ε •  [$end]
+    3        | • Assign SEMICOLON Source0
+    4 Assign: • VAR ASSIGN Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Term
+    7     | • Expr MINUS Term
+    8     | • Term
+    9 Term: • Term MULT Puiss
+   10     | • Term DIV Puiss
+   11     | • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    $default  reduce using rule 2 (Source0)
+
+    Source   go to state 6
+    Source0  go to state 7
+    Assign   go to state 8
+    Expr     go to state 9
+    Term     go to state 10
+    Puiss    go to state 11
+    Unair    go to state 12
+    Factor   go to state 13
+
+
+State 1
+
+   18 Factor: ENTIER •
+
+    $default  reduce using rule 18 (Factor)
+
+
+State 2
+
+    4 Assign: VAR • ASSIGN Assign
+   17 Factor: VAR •  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB]
+
+    ASSIGN  shift, and go to state 14
+
+    $default  reduce using rule 17 (Factor)
+
+
+State 3
+
+   14 Unair: • PLUS Unair
+   14      | PLUS • Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Unair   go to state 16
+    Factor  go to state 13
+
+
+State 4
+
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   15      | MINUS • Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Unair   go to state 17
+    Factor  go to state 13
+
+
+State 5
+
+    4 Assign: • VAR ASSIGN Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Term
+    7     | • Expr MINUS Term
+    8     | • Term
+    9 Term: • Term MULT Puiss
+   10     | • Term DIV Puiss
+   11     | • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+   19       | LB • Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Assign  go to state 18
+    Expr    go to state 9
+    Term    go to state 10
+    Puiss   go to state 11
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 6
+
+    0 $accept: Source • $end
+
+    $end  shift, and go to state 19
+
+
+State 7
+
+    1 Source: Source0 •
+
+    $default  reduce using rule 1 (Source)
+
+
+State 8
+
+    3 Source0: Assign • SEMICOLON Source0
+
+    SEMICOLON  shift, and go to state 20
+
+
+State 9
+
+    5 Assign: Expr •  [SEMICOLON, RB]
+    6 Expr: Expr • PLUS Term
+    7     | Expr • MINUS Term
+
+    PLUS   shift, and go to state 21
+    MINUS  shift, and go to state 22
+
+    $default  reduce using rule 5 (Assign)
+
+
+State 10
+
+    8 Expr: Term •  [PLUS, MINUS, SEMICOLON, RB]
+    9 Term: Term • MULT Puiss
+   10     | Term • DIV Puiss
+
+    MULT  shift, and go to state 23
+    DIV   shift, and go to state 24
+
+    $default  reduce using rule 8 (Expr)
+
+
+State 11
+
+   11 Term: Puiss •
+
+    $default  reduce using rule 11 (Term)
+
+
+State 12
+
+   12 Puiss: Unair • EXPON Puiss
+   13      | Unair •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB]
+
+    EXPON  shift, and go to state 25
+
+    $default  reduce using rule 13 (Puiss)
+
+
+State 13
+
+   16 Unair: Factor •
+
+    $default  reduce using rule 16 (Unair)
+
+
+State 14
+
+    4 Assign: • VAR ASSIGN Assign
+    4       | VAR ASSIGN • Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Term
+    7     | • Expr MINUS Term
+    8     | • Term
+    9 Term: • Term MULT Puiss
+   10     | • Term DIV Puiss
+   11     | • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Assign  go to state 26
+    Expr    go to state 9
+    Term    go to state 10
+    Puiss   go to state 11
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 15
+
+   17 Factor: VAR •
+
+    $default  reduce using rule 17 (Factor)
+
+
+State 16
+
+   14 Unair: PLUS Unair •
+
+    $default  reduce using rule 14 (Unair)
+
+
+State 17
+
+   15 Unair: MINUS Unair •
+
+    $default  reduce using rule 15 (Unair)
+
+
+State 18
+
+   19 Factor: LB Assign • RB
+
+    RB  shift, and go to state 27
+
+
+State 19
+
+    0 $accept: Source $end •
+
+    $default  accept
+
+
+State 20
+
+    2 Source0: ε •  [$end]
+    3        | • Assign SEMICOLON Source0
+    3        | Assign SEMICOLON • Source0
+    4 Assign: • VAR ASSIGN Assign
+    5       | • Expr
+    6 Expr: • Expr PLUS Term
+    7     | • Expr MINUS Term
+    8     | • Term
+    9 Term: • Term MULT Puiss
+   10     | • Term DIV Puiss
+   11     | • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 2
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    $default  reduce using rule 2 (Source0)
+
+    Source0  go to state 28
+    Assign   go to state 8
+    Expr     go to state 9
+    Term     go to state 10
+    Puiss    go to state 11
+    Unair    go to state 12
+    Factor   go to state 13
+
+
+State 21
+
+    6 Expr: Expr PLUS • Term
+    9 Term: • Term MULT Puiss
+   10     | • Term DIV Puiss
+   11     | • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Term    go to state 29
+    Puiss   go to state 11
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 22
+
+    7 Expr: Expr MINUS • Term
+    9 Term: • Term MULT Puiss
+   10     | • Term DIV Puiss
+   11     | • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Term    go to state 30
+    Puiss   go to state 11
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 23
+
+    9 Term: Term MULT • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Puiss   go to state 31
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 24
+
+   10 Term: Term DIV • Puiss
+   12 Puiss: • Unair EXPON Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Puiss   go to state 32
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 25
+
+   12 Puiss: • Unair EXPON Puiss
+   12      | Unair EXPON • Puiss
+   13      | • Unair
+   14 Unair: • PLUS Unair
+   15      | • MINUS Unair
+   16      | • Factor
+   17 Factor: • VAR
+   18       | • ENTIER
+   19       | • LB Assign RB
+
+    ENTIER  shift, and go to state 1
+    VAR     shift, and go to state 15
+    PLUS    shift, and go to state 3
+    MINUS   shift, and go to state 4
+    LB      shift, and go to state 5
+
+    Puiss   go to state 33
+    Unair   go to state 12
+    Factor  go to state 13
+
+
+State 26
+
+    4 Assign: VAR ASSIGN Assign •
+
+    $default  reduce using rule 4 (Assign)
+
+
+State 27
+
+   19 Factor: LB Assign RB •
+
+    $default  reduce using rule 19 (Factor)
+
+
+State 28
+
+    3 Source0: Assign SEMICOLON Source0 •
+
+    $default  reduce using rule 3 (Source0)
+
+
+State 29
+
+    6 Expr: Expr PLUS Term •  [PLUS, MINUS, SEMICOLON, RB]
+    9 Term: Term • MULT Puiss
+   10     | Term • DIV Puiss
+
+    MULT  shift, and go to state 23
+    DIV   shift, and go to state 24
+
+    $default  reduce using rule 6 (Expr)
+
+
+State 30
+
+    7 Expr: Expr MINUS Term •  [PLUS, MINUS, SEMICOLON, RB]
+    9 Term: Term • MULT Puiss
+   10     | Term • DIV Puiss
+
+    MULT  shift, and go to state 23
+    DIV   shift, and go to state 24
+
+    $default  reduce using rule 7 (Expr)
+
+
+State 31
+
+    9 Term: Term MULT Puiss •
+
+    $default  reduce using rule 9 (Term)
+
+
+State 32
+
+   10 Term: Term DIV Puiss •
+
+    $default  reduce using rule 10 (Term)
+
+
+State 33
+
+   12 Puiss: Unair EXPON Puiss •
+
+    $default  reduce using rule 12 (Puiss)
